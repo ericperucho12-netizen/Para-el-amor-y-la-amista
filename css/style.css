@@ -1,0 +1,198 @@
+/* Importamos la fuente de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+/* Estilos generales del cuerpo de la página */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex; /* Usamos Flexbox para centrar el contenido */
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    min-height: 100vh; /* Altura mínima del 100% de la ventana */
+    /* Fondo con degradado suave en tonos rosas */
+    background: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 100%);
+    overflow: hidden; /* Evitamos barras de desplazamiento */
+    font-family: 'Dancing Script', cursive; /* Fuente cursiva elegante */
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    /* Tamaño responsivo: 90% del lado más pequeño de la pantalla */
+    width: 90vmin;
+    height: 90vmin;
+    /* Límites máximos para que no sea excesivamente grande en pantallas gigantes */
+    max-width: 800px;
+    max-height: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Configuración del SVG del corazón */
+.heart-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible; /* Permite que el trazo no se corte si sobresale un poco */
+}
+
+/* El trazo del corazón */
+.heart-path {
+    fill: transparent; /* Comienza transparente (sin relleno) */
+    stroke: #ff3366; /* Color de la línea del dibujo */
+    stroke-width: 2; /* Grosor de la línea */
+    stroke-linecap: round; /* Terminaciones redondeadas de la línea */
+    stroke-linejoin: round; /* Uniones redondeadas */
+    
+    /* Configuración para el efecto de dibujado */
+    /* stroke-dasharray crea el patrón de línea discontinua. 350 es aprox la longitud total */
+    stroke-dasharray: 350;
+    stroke-dashoffset: 350; /* Comienza oculto desplazando el trazo */
+    
+    /* Secuencia de animaciones: */
+    /* 1. drawHeart: Dibuja la línea durante 5 segundos */
+    /* 2. pulseHeart: Hace latir el corazón indefinidamente, empezando tras 5s */
+    animation: 
+        drawHeart 5s ease-out forwards,
+        pulseHeart 1.5s ease-in-out infinite alternate 5s;
+}
+
+/* Contenedor del mensaje de texto */
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centrado perfecto absoluto */
+    color: white;
+    /* Tamaño de fuente dinámico: mínimo 3rem, ideal 10vw, máximo 6rem */
+    font-size: clamp(3rem, 10vw, 6rem);
+    text-align: center;
+    width: 90%;
+    pointer-events: none; /* Permite hacer clic a través del texto */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Sombra suave para legibilidad */
+}
+
+/* Estilo para CADA LETRA individual (generadas por JS) */
+.message span {
+    display: inline-block; /* Necesario para transformar/animar */
+    opacity: 0; /* Inicialmente invisible */
+    transform: translateY(20px); /* Inicialmente desplazada hacia abajo */
+    
+    /* Animaciones de las letras: */
+    /* 1. letterEntry: Entrada saltarina (0.8s) */
+    /* 2. letterFloat: Flotación suave continua (3s), infinita */
+    /* Los retardos (delays) se calculan en el JS para el efecto cascada */
+    animation: 
+        letterEntry 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+        letterFloat 3s ease-in-out infinite;
+}
+
+/* --- DEFINICIÓN DE ANIMACIONES (KEYFRAMES) --- */
+
+/* Animación de entrada de cada letra */
+@keyframes letterEntry {
+    0% {
+        opacity: 0;
+        /* Comienza abajo, pequeña y rotada */
+        transform: translateY(40px) scale(0.5) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        /* Termina en su posición original, tamaño normal y recta */
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+/* Animación de flotación continua tipo "ola" */
+@keyframes letterFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    50% {
+        /* Sube un poco y rota ligeramente */
+        transform: translateY(-15px) rotate(2deg);
+        text-shadow: 2px 15px 10px rgba(0,0,0,0.2); /* Sombra se aleja al subir */
+    }
+}
+
+/* Animación del dibujado del corazón */
+@keyframes drawHeart {
+    0% {
+        stroke-dashoffset: 350; /* Totalmente oculto */
+        fill: transparent;
+    }
+    80% {
+        stroke-dashoffset: 0; /* Trazo completo */
+        fill: transparent; /* Aún sin relleno */
+    }
+    100% {
+        stroke-dashoffset: 0;
+        fill: #ff3366; /* Se rellena de color rojo al final */
+    }
+}
+
+/* Animación del latido del corazón */
+@keyframes pulseHeart {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.05); /* Crece un 5% simulando un latido */
+    }
+}
+
+/* Estilos para las frases que caen */
+.falling-phrase {
+    position: absolute;
+    top: -50px; /* Empieza fuera de la pantalla por arriba */
+    font-family: 'Dancing Script', cursive; /* Misma fuente elegante */
+    font-weight: bold;
+    z-index: -1; /* Detrás del corazón */
+    pointer-events: none; /* No interfieren con el ratón */
+    animation: fallPhrase linear forwards; /* Animación de caída */
+    opacity: 0;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5); /* Brillo suave */
+    white-space: nowrap; /* Evita que la frase se rompa en líneas */
+}
+
+/* Animación de caída para las frases */
+@keyframes fallPhrase {
+    0% {
+        transform: translateY(0) rotate(-5deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1; /* Aparece rápidamente */
+    }
+    100% {
+        /* Cae hasta más allá del final de la pantalla (110vh) con suave rotación */
+        transform: translateY(110vh) rotate(5deg);
+        opacity: 0.8; 
+    }
+}
+
+/* Estilos para el confeti */
+.confetti {
+    position: absolute;
+    top: -20px; /* Empieza fuera de la pantalla por arriba */
+    background-color: #ff3366;
+    border-radius: 50%; /* Forma circular */
+    z-index: -2; /* Detrás de las frases y del corazón */
+    pointer-events: none;
+    animation: fall linear forwards; /* Animación de caída */
+    opacity: 0.8;
+}
+
+/* Animación de caída del confeti */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        /* Cae hasta más allá del final de la pantalla (110vh) y rota */
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0; /* Desaparece al final */
+    }
+}

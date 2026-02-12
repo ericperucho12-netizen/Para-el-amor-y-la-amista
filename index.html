@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Amor y la Amistad</title>
+    <!-- Vinculamos la hoja de estilos CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Importamos la fuente 'Dancing Script' de Google Fonts para un estilo elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Contenedor principal que centra todo en la pantalla -->
+    <div class="container">
+        <!-- SVG del corazón -->
+        <!-- viewBox define el área visible del dibujo vectorial -->
+        <svg class="heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- El 'path' dibuja la forma del corazón usando comandos SVG -->
+            <!-- La animación de dibujado se aplica a este elemento -->
+            <path class="heart-path"
+                d="M50 90 L15 55 A20 20 0 0 1 45 25 A10 10 0 0 1 50 30 A10 10 0 0 1 55 25 A20 20 0 0 1 85 55 Z" />
+        </svg>
+
+        <!-- Mensaje de texto que aparecerá dentro del corazón -->
+        <!-- El texto inicia oculto y se anima letra por letra mediante JavaScript y CSS -->
+        <div class="message">Happy Valentine's Day</div>
+    </div>
+
+    <!-- Vinculamos el archivo JavaScript al final para asegurar que el HTML cargue primero -->
+    <script src="JS/script.js"></script>
+</body>
+
+</html>
